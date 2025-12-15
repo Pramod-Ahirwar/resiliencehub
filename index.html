@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ResilienceHub — Community Resilience & Help Network</title>
+  <meta name="description" content="A beautiful single-file PWA-like demo for disaster & community resilience: requests, volunteers, resources, verified posts." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">RH</div>
+        <div>
+          <div class="title">ResilienceHub</div>
+          <div class="subtitle">Community-first emergency & resource network — demo</div>
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <div class="pill">Offline-ready</div>
+        <button class="btn" id="themeToggle">Share</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="panel">
+          <div class="hero">
+            <div class="hero-left">
+              <h1>Real-time Community Help & Resource Map</h1>
+              <p class="lead">Request help, offer resources, and find verified community posts nearby — designed to work even when connectivity is poor.</p>
+              <div class="actions">
+                <button class="btn" id="newRequestBtn">Naya Request</button>
+                <button class="btn" id="volunteerBtn">Volunteer</button>
+                <button class="btn ghost" id="verifyBtn">Verify Post</button>
+              </div>
+            </div>
+            <div style="text-align:right;color:var(--muted);font-size:12px">
+              <div><strong id="localTime">—</strong></div>
+              <div>Local community feed</div>
+            </div>
+          </div>
+
+          <div class="map" id="map">
+            <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="glow"><feGaussianBlur stdDeviation="6" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <rect x="0" y="0" width="1000" height="600" fill="url(#g)" opacity="0.02"></rect>
+              <path d="M70 420 C120 360, 250 340, 340 380 C430 420, 520 360, 640 380 C760 400, 860 360, 930 320 L930 580 L70 580 Z" fill="rgba(96,165,250,0.03)"/>
+              <g id="nodes">
+                <g class="node" data-id="n1" transform="translate(180,240)">
+                  <circle r="14" fill="#fff" opacity="0.14"/>
+                  <circle r="7" fill="var(--accent)"/>
+                </g>
+                <g class="node" data-id="n2" transform="translate(320,160)">
+                  <circle r="14" fill="#fff" opacity="0.12"/>
+                  <circle r="7" fill="var(--accent2)"/>
+                </g>
+                <g class="node" data-id="n3" transform="translate(460,300)">
+                  <circle r="14" fill="#fff" opacity="0.12"/>
+                  <circle r="7" fill="#ffd166"/>
+                </g>
+                <g class="node" data-id="n4" transform="translate(610,220)">
+                  <circle r="14" fill="#fff" opacity="0.12"/>
+                  <circle r="7" fill="#fb7185"/>
+                </g>
+                <g class="node" data-id="n5" transform="translate(780,320)">
+                  <circle r="14" fill="#fff" opacity="0.12"/>
+                  <circle r="7" fill="#a78bfa"/>
+                </g>
+              </g>
+              <polyline points="180,240 320,160 460,300 610,220 780,320" stroke="rgba(255,255,255,0.03)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="board" id="feed"></div>
+          <footer>Tip: Click any node to view current requests & offerings. This single-file demo is offline-friendly and stores data in browser.</footer>
+        </section>
+      </main>
+
+      <aside class="right">
+        <section class="panel right-panel">
+          <div>
+            <h3>Quick Post</h3>
+            <div class="small">Share a request or resource — saved locally.</div>
+            <div style="height:8px"></div>
+            <input id="title" placeholder="Title (e.g., Water needed)" />
+            <div style="height:8px"></div>
+            <textarea id="desc" rows="3" placeholder="Short description & location"></textarea>
+            <div class="form-row" style="margin-top:8px">
+              <select id="type">
+                <option value="request">Request</option>
+                <option value="offer">Resource Offer</option>
+                <option value="info">Info / Alert</option>
+              </select>
+              <input id="loc" placeholder="Ward / Landmark" />
+            </div>
+            <div style="height:10px"></div>
+            <button class="btn" id="postBtn">Post</button>
+          </div>
+
+          <div style="flex:1;overflow:auto">
+            <h3>Verified Highlights</h3>
+            <div class="small">Community-verified items appear here.</div>
+            <div id="verifiedList" style="margin-top:8px"></div>
+          </div>
+
+          <div>
+            <h3>Settings</h3>
+            <div class="small">Handcrafted UI options</div>
+            <div style="height:8px"></div>
+            <label class="small">Name</label>
+            <input id="userName" placeholder="Your name (optional)" />
+            <div style="height:8px"></div>
+            <button class="btn ghost" id="exportBtn">Export JSON</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <template id="modalT">
+    <div class="modal-backdrop">
+      <div class="panel modal">
+        <div id="modalContent"></div>
+        <div style="height:12px"></div>
+        <div style="text-align:right">
+          <button class="btn ghost" id="closeModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
